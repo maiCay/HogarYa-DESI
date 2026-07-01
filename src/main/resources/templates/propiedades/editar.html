@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Propiedad - HogarYA</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+    <div class="container">
+        <h1>Editar Propiedad</h1>
+        <form th:action="@{/propiedades/editar}" th:object="${formBean}" method="post" class="form-propiedad">
+            <input type="hidden" th:field="*{id}">
+
+            <fieldset>
+                <legend>Datos de la Propiedad</legend>
+
+                <div class="campo">
+                    <label for="direccion">Direcci&oacute;n:</label>
+                    <input type="text" id="direccion" th:field="*{direccion}" maxlength="255" required>
+                    <small th:if="${#fields.hasErrors('direccion')}" th:errors="*{direccion}" class="error"></small>
+                </div>
+
+                <div class="campo">
+                    <label for="ciudad">Ciudad:</label>
+                    <input type="text" id="ciudad" th:field="*{ciudad}" maxlength="100" required>
+                    <small th:if="${#fields.hasErrors('ciudad')}" th:errors="*{ciudad}" class="error"></small>
+                </div>
+
+                <div class="campo">
+                    <label for="tipo">Tipo:</label>
+                    <select id="tipo" th:field="*{tipo}" required>
+                        <option value="">Seleccione un tipo</option>
+                        <option th:each="t : ${tiposPropiedad}" th:value="${t}" th:text="${t}"></option>
+                    </select>
+                    <small th:if="${#fields.hasErrors('tipo')}" th:errors="*{tipo}" class="error"></small>
+                </div>
+
+                <div class="campo">
+                    <label for="cantidadAmbientes">Cantidad de Ambientes:</label>
+                    <input type="number" id="cantidadAmbientes" th:field="*{cantidadAmbientes}" min="1" required>
+                    <small th:if="${#fields.hasErrors('cantidadAmbientes')}" th:errors="*{cantidadAmbientes}" class="error"></small>
+                </div>
+
+                <div class="campo">
+                    <label for="metrosCuadrados">Metros Cuadrados:</label>
+                    <input type="number" step="0.01" id="metrosCuadrados" th:field="*{metrosCuadrados}" min="1" required>
+                    <small th:if="${#fields.hasErrors('metrosCuadrados')}" th:errors="*{metrosCuadrados}" class="error"></small>
+                </div>
+
+                <div class="campo">
+                    <label for="descripcion">Descripci&oacute;n:</label>
+                    <textarea id="descripcion" th:field="*{descripcion}" rows="4"></textarea>
+                </div>
+
+                <div class="campo">
+                    <label for="comodidades">Comodidades:</label>
+                    <textarea id="comodidades" th:field="*{comodidades}" rows="3"></textarea>
+                </div>
+
+                <div class="campo">
+                    <label for="fotosUrls">URL de imagen (opcional):</label>
+                    <input type="text" id="fotosUrls" th:field="*{fotosUrls}" placeholder="https://ejemplo.com/foto.jpg">
+                </div>
+
+                <div class="campo">
+                    <label for="estadoDisponibilidad">Estado:</label>
+                    <select id="estadoDisponibilidad" th:field="*{estadoDisponibilidad}" required>
+                        <option value="">Seleccione un estado</option>
+                        <option th:each="e : ${estadosDisponibilidad}" th:value="${e}" th:text="${e}"></option>
+                    </select>
+                    <small th:if="${#fields.hasErrors('estadoDisponibilidad')}" th:errors="*{estadoDisponibilidad}" class="error"></small>
+                </div>
+
+                <div class="campo">
+                    <label for="idPropietario">Propietario:</label>
+                    <select id="idPropietario" th:field="*{idPropietario}">
+                        <option value="">Sin propietario</option>
+                        <option th:each="per : ${personas}" th:value="${per.id}" th:text="${per.nombre + ' ' + per.apellido}"></option>
+                    </select>
+                    <small th:if="${#fields.hasErrors('idPropietario')}" th:errors="*{idPropietario}" class="error"></small>
+                </div>
+
+                <div class="botones">
+                    <button type="submit" name="action" value="Guardar" class="btn btn-guardar">Guardar</button>
+                    <button type="submit" name="action" value="Cancelar" class="btn btn-cancelar">Cancelar</button>
+                </div>
+            </fieldset>
+        </form>
+    </div>
+</body>
+</html>

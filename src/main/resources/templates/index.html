@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>HogarYA - Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+    <div class="container">
+        <h1>HogarYA</h1>
+        <p>Sistema de Gesti&oacute;n de Alquileres Temporales</p>
+
+        <div class="acciones">
+            <a th:href="@{/propiedades/alta}" class="btn btn-alta">Nueva Propiedad</a>
+            <a th:href="@{/propiedades}" class="btn btn-buscar">Ver todas las propiedades</a>
+        </div>
+
+        <h2>Propiedades Destacadas</h2>
+
+        <div th:if="${#lists.isEmpty(propiedades)}" class="empty-state">
+            <p>No hay propiedades registradas. <a th:href="@{/propiedades/alta}">Crear la primera</a></p>
+        </div>
+
+        <div th:unless="${#lists.isEmpty(propiedades)}" class="dashboard-grid">
+            <div class="card" th:each="p : ${propiedades}">
+                <div class="card-img">
+                    <img th:if="${p.fotosUrls != null and !p.fotosUrls.isEmpty()}" th:src="${p.fotosUrls}" alt="Foto propiedad">
+                    <div th:unless="${p.fotosUrls != null and !p.fotosUrls.isEmpty()}" class="card-img-placeholder">
+                        <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#bbb" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z"/>
+                            <path d="M9 21V12h6v9"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title" th:text="${p.direccion}"></h3>
+                    <p class="card-ciudad" th:text="${p.ciudad}"></p>
+                    <div class="card-details">
+                        <span class="card-badge tipo" th:text="${p.tipo}"></span>
+                        <span class="card-badge ambientes" th:text="${p.cantidadAmbientes + ' amb.'}"></span>
+                    </div>
+                    <div class="card-estado" th:text="${p.estadoDisponibilidad}" th:classappend="'estado-' + ${p.estadoDisponibilidad}"></div>
+                    <div class="card-propietario" th:text="${p.propietario != null ? p.propietario.nombre + ' ' + p.propietario.apellido : 'Sin propietario'}"></div>
+                    <div class="card-actions">
+                        <a th:href="@{/propiedades/editar/{id}(id=${p.id})}" class="btn btn-editar">Editar</a>
+                        <form th:action="@{/propiedades/eliminar/{id}(id=${p.id})}" method="post" style="display:inline" onsubmit="return confirm('&iquest;Est&aacute; seguro de eliminar esta propiedad?');">
+                            <button type="submit" class="btn btn-eliminar">Eliminar</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
