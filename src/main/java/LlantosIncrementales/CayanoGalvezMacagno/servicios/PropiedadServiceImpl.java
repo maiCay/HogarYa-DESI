@@ -15,7 +15,7 @@ import LlantosIncrementales.CayanoGalvezMacagno.excepciones.PropiedadDuplicadaEx
 import LlantosIncrementales.CayanoGalvezMacagno.excepciones.PropiedadNoEncontradaException;
 
 @Service
-public class IPropiedadServiceImpl implements IPropiedadService {
+public class PropiedadServiceImpl implements IPropiedadService {
 
     @Autowired
     private IPropiedadRepo propiedadRepo;

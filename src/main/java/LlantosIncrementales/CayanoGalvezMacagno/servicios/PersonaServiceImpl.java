@@ -9,7 +9,7 @@ import LlantosIncrementales.CayanoGalvezMacagno.accesoDatos.IPersonaRepo;
 import LlantosIncrementales.CayanoGalvezMacagno.entidades.Persona;
 
 @Service
-public class IPersonaServiceImpl implements IPersonaService {
+public class PersonaServiceImpl implements IPersonaService {
 
     @Autowired
     private IPersonaRepo personaRepo;

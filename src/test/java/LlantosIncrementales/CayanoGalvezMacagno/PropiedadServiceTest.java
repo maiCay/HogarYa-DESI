@@ -21,7 +21,7 @@ import LlantosIncrementales.CayanoGalvezMacagno.entidades.enums.EstadoDisponibil
 import LlantosIncrementales.CayanoGalvezMacagno.entidades.enums.TipoPropiedad;
 import LlantosIncrementales.CayanoGalvezMacagno.excepciones.PropiedadDuplicadaException;
 import LlantosIncrementales.CayanoGalvezMacagno.excepciones.PropiedadNoEncontradaException;
-import LlantosIncrementales.CayanoGalvezMacagno.servicios.IPropiedadServiceImpl;
+import LlantosIncrementales.CayanoGalvezMacagno.servicios.PropiedadServiceImpl;
 
 @ExtendWith(MockitoExtension.class)
 class PropiedadServiceTest {
@@ -30,7 +30,7 @@ class PropiedadServiceTest {
     private IPropiedadRepo propiedadRepo;
 
     @InjectMocks
-    private IPropiedadServiceImpl propiedadService;
+    private PropiedadServiceImpl propiedadService;
 
     private Persona propietario;
     private Propiedad propiedad;
